@@ -70,18 +70,6 @@
     .skip:focus {
       top:10px
     }
-    .top {
-      background:#090b0f;
-      color:var(--muted);
-      font-size:12px;
-      letter-spacing:.06em
-    }
-    .top .wrap {
-      display:flex;
-      justify-content:space-between;
-      padding:8px 0;
-      gap:10px
-    }
     .header {
       position:sticky;
       top:0;
@@ -452,7 +440,7 @@
       height:44px
     }
     .reveal {
-      animation:appear .65s ease both
+      animation:appear .65s ease
     }
     @keyframes appear {
       from {
@@ -491,12 +479,6 @@
       }
     }
     @media(max-width:640px) {
-      .top .wrap {
-        justify-content:center
-      }
-      .top a {
-        display:none
-      }
       .hero {
         min-height:580px;
         background-position:60% center
@@ -542,22 +524,43 @@
         transition:none!important
       }
     }
+    /* Consistent gold hover treatment across all homepage cards. */
+    .product, .tile, .brandpanel, .form, .faq details, .note {
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .faq details {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+    .note {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+    }
+    .product:hover, .tile:hover, .brandpanel:hover,
+    .form:hover, .faq details:hover, .note:hover,
+    .product:focus-within, .tile:focus-within,
+    .form:focus-within, .faq details:focus-within {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .product:hover, .tile:hover, .brandpanel:hover,
+      .form:hover, .faq details:hover, .note:hover,
+      .product:focus-within, .tile:focus-within,
+      .form:focus-within, .faq details:focus-within {
+        transform: none;
+      }
+    }
   </style>
  </head>
  <body>
   <a class="skip" href="#home">
    Skip to content
   </a>
-  <div class="top">
-   <div class="wrap">
-    <span>
-     TRINIDAD &amp; TOBAGO · INDUSTRIAL WORKWEAR
-    </span>
-    <a href="tel:+18683127277">
-     +1 (868) 312-7277
-    </a>
-   </div>
-  </div>
   <header class="header">
    <div class="wrap navrow">
     <a class="brand" href="#home">
