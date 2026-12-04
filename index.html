@@ -1,375 +1,1160 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Silver Lisa Industrial Workwear Ltd</title>
-  <link rel="icon" type="image/png" href="SL favicon.png">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Silver Lisa | Industrial Workwear Trinidad &amp; Tobago
+  </title>
+  <meta content="Silver Lisa Industrial Workwear Ltd. Explore industrial coveralls, FR apparel, welding workwear and corporate quotations in Trinidad and Tobago." name="description"/>
+  <meta content="#101319" name="theme-color"/>
+  <meta content="Silver Lisa Industrial Workwear Ltd" property="og:title"/>
+  <meta content="Built for Protection. Designed for Professionals." property="og:description"/>
+  <link href="https://silverlisaindustrial.com/" rel="canonical"/>
+  <link href="SL WEB LOGO.png" rel="icon" type="image/png"/>
   <style>
+   :root {
+      --bg:#101319;
+      --panel:#181d26;
+      --gold:#e0bb60;
+      --muted:#b8c0cc;
+      --line:#343b46;
+      --white:#f5f6f8
+    }
     * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
+      box-sizing:border-box
     }
-
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:100px
+    }
     body {
-      background: #0f1115;
-      color: #f5f5f5;
-      line-height: 1.6;
+      margin:0;
+      background:var(--bg);
+      color:var(--white);
+      font:16px/1.65 Arial,Helvetica,sans-serif
     }
-
-    header {
-      background: #090b0f;
-      padding: 20px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #c9a227;
-      position: sticky;
-      top: 0;
-      z-index: 10;
+    a {
+      color:inherit;
+      text-decoration:none
     }
-
-    .logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 30px;
-    font-weight: bold;
-    color: #ffffff;
+    button,input,select,textarea {
+      font:inherit
     }
-
-    .logo span {
-    color: #c9a227;
+    button,a,input,select,textarea,summary {
+      -webkit-tap-highlight-color:transparent
     }
-    .logo img {
-    height: 45px;
-    width: auto;
+    a:focus-visible,button:focus-visible,summary:focus-visible {
+      outline:3px solid var(--gold);
+      outline-offset:5px
     }
-    nav a {
-      color: #f5f5f5;
-      text-decoration: none;
-      margin-left: 25px;
-      font-size: 15px;
+    button {
+      cursor:pointer
     }
-
-    nav a:hover {
-      color: #c9a227;
+    img {
+      max-width:100%
     }
-    .cart-icon {
-    color: #c9a227;
-    font-size: 20px;
-    font-weight: bold;
+    .wrap {
+      width:min(1200px,90%);
+      margin:auto
+    }
+    .skip {
+      position:absolute;
+      left:10px;
+      top:-100px;
+      background:var(--gold);
+      color:#111;
+      padding:12px;
+      z-index:99
+    }
+    .skip:focus {
+      top:10px
+    }
+    .top {
+      background:#090b0f;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.06em
+    }
+    .top .wrap {
+      display:flex;
+      justify-content:space-between;
+      padding:8px 0;
+      gap:10px
+    }
+    .header {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:#101319f5;
+      border-bottom:1px solid var(--line);
+      backdrop-filter:blur(12px)
+    }
+    .navrow {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:78px
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      line-height:1.15;
+      font-weight:800;
+      letter-spacing:.08em;
+      white-space:nowrap
+    }
+    .brand img {
+      width:65px;
+      height:55px;
+      object-fit:contain
+    }
+    .brand small {
+      display:block;
+      font-size:9px;
+      color:var(--muted);
+      letter-spacing:.16em;
+      margin-top:5px
+    }
+    .gold {
+      color:var(--gold)
+    }
+    nav {
+      display:flex;
+      align-items:center;
+      gap:22px;
+      font-size:14px
+    }
+    nav a:hover,nav a[aria-current] {
+      color:var(--gold)
+    }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:13px 22px;
+      border:1px solid var(--gold);
+      border-radius:4px;
+      background:var(--gold);
+      color:#111;
+      font-weight:700;
+      transition:transform .2s,background .2s
+    }
+    .btn:hover {
+      transform:translateY(-2px);
+      background:#f4d58a
+    }
+    .btn.alt {
+      background:transparent;
+      color:var(--gold)
+    }
+    .menu {
+      display:none;
+      background:none;
+      color:white;
+      border:1px solid var(--line);
+      padding:8px 12px;
+      border-radius:4px
     }
     .hero {
-      min-height: 85vh;
-      padding: 100px 8%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(rgba(15, 17, 21, 0.50), rgba(15, 17, 21, 0.50)),
-        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=80');
-      background-size: cover;
-      background-position: center;
+      min-height:660px;
+      display:grid;
+      align-items:center;
+      background:linear-gradient(90deg,#090c12f5 0%,#090c12d9 40%,#090c1240 100%),url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=80') center/cover,#171d27;
+      position:relative
     }
-
-    .hero-content {
-      max-width: 750px;
+    .hero .wrap {
+      padding:90px 0
     }
-
-    .hero h1 {
-      font-size: 52px;
-      line-height: 1.1;
-      margin-bottom: 20px;
-      color: #ffffff;
+    .eyebrow {
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color:var(--gold);
+      display:flex;
+      align-items:center;
+      gap:12px
     }
-
-    .hero h1 span {
-      color: #c9a227;
+    .eyebrow:before {
+      content:'';
+      width:32px;
+      height:2px;
+      background:var(--gold)
     }
-
+    h1,h2,h3,p {
+      margin-top:0
+    }
+    h1 {
+      font-size:clamp(44px,6.3vw,88px);
+      line-height:1.02;
+      letter-spacing:-.045em;
+      max-width:850px;
+      margin:24px 0
+    }
+    h2 {
+      font-size:clamp(32px,4vw,52px);
+      line-height:1.12;
+      letter-spacing:-.035em;
+      margin:16px 0
+    }
+    h3 {
+      line-height:1.3
+    }
     .hero p {
-      font-size: 19px;
-      margin-bottom: 30px;
-      color: #dddddd;
+      max-width:640px;
+      font-size:19px;
+      color:#d3d9e2
     }
-
-    .buttons a {
-      display: inline-block;
-      padding: 14px 24px;
-      margin-right: 12px;
-      border-radius: 4px;
-      text-decoration: none;
-      font-weight: bold;
+    .actions {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:32px
     }
-
-    .primary-btn {
-      background: #c9a227;
-      color: #090b0f;
+    .strip {
+      border-block:1px solid var(--line);
+      background:#131821
     }
-
-    .secondary-btn {
-      border: 1px solid #c9a227;
-      color: #c9a227;
+    .strip .wrap {
+      display:grid;
+      grid-template-columns:repeat(4,1fr)
     }
-
+    .strip div div {
+      padding:24px 12px;
+      text-align:center;
+      border-right:1px solid var(--line);
+      font-size:13px;
+      letter-spacing:.05em
+    }
+    .strip div div:last-child {
+      border:0
+    }
     section {
-      padding: 70px 8%;
+      padding:88px 0
     }
-
-    .section-title {
-      font-size: 34px;
-      margin-bottom: 20px;
-      color: #ffffff;
+    .intro {
+      max-width:690px;
+      color:var(--muted)
     }
-
-    .section-title span {
-      color: #c9a227;
-    }
-
-    .about, .mission-vision, .standards {
-      background: #151922;
-    }
-
     .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 25px;
-      margin-top: 30px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      margin-top:34px
     }
-
-    .card {
-      background: #1f2430;
-      padding: 25px;
-      border-left: 4px solid #c9a227;
-      border-radius: 6px;
-      transition: all 0.3s ease;
+    .product {
+      border:1px solid var(--line);
+      background:var(--panel);
+      border-radius:8px;
+      overflow:hidden;
+      transition:transform .25s,border-color .25s
     }
-    .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 20px rgba(201, 162, 39, 0.4);
-}
-    .card h3 {
-      margin-bottom: 10px;
-      color: #c9a227;
+    .product:hover {
+      transform:translateY(-5px);
+      border-color:var(--gold)
     }
-
-    .list {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+    .product-art {
+      height:155px;
+      background:radial-gradient(ellipse at center,#343a44,#171b22);
+      display:grid;
+      place-items:center;
+      position:relative;
+      color:var(--gold)
     }
-
-    .list div {
-      background: #1f2430;
-      padding: 14px;
-      border-radius: 4px;
-      border: 1px solid #2f3542;
-      transition: all 0.3s ease;
+    .product-art svg {
+      width:76px;
+      height:76px
     }
-    .list div:hover {
-    transform: translateY(-4px);
-    border-color: #c9a227;
-    box-shadow: 0 0 20px rgba(201, 162, 39, 0.4);
-}
-    .contact-box {
-      background: #1f2430;
-      padding: 30px;
-      border-radius: 6px;
-      max-width: 700px;
+    .product-art>span {
+      position:absolute;
+      top:12px;
+      right:16px;
+      color:var(--muted);
+      font-size:12px
     }
-
-    .contact-box p {
-      margin-bottom: 10px;
-      font-size: 17px;
+    .product-copy {
+      padding:24px
     }
-
+    .product-copy p {
+      color:var(--muted);
+      min-height:54px
+    }
+    .product-copy a {
+      color:var(--gold);
+      font-size:14px;
+      font-weight:bold
+    }
+    .split {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:65px;
+      align-items:center
+    }
+    .about {
+      background:#151a23
+    }
+    .brandpanel {
+      min-height:350px;
+      display:grid;
+      place-items:center;
+      background:radial-gradient(#30343d,#101319 70%);
+      border:1px solid var(--line);
+      border-radius:8px
+    }
+    .brandpanel img {
+      width:85%;
+      max-width:420px
+    }
+    .tile {
+      padding:25px;
+      border:1px solid var(--line);
+      border-radius:6px;
+      background:var(--panel)
+    }
+    .tile p,.split p {
+      color:var(--muted)
+    }
+    .tile h3 {
+      color:var(--gold)
+    }
+    .industries .tile {
+      display:flex;
+      gap:14px;
+      align-items:center;
+      font-weight:bold
+    }
+    .industries .tile span {
+      color:var(--gold);
+      font-size:13px
+    }
+    .standards {
+      background:#151a23
+    }
+    .note {
+      border-left:3px solid var(--gold);
+      padding:16px 20px;
+      background:#202631;
+      color:var(--muted)
+    }
+    .contact {
+      background:linear-gradient(125deg,#141922,#101319)
+    }
+    .contact .split {
+      align-items:start
+    }
+    .contactlinks {
+      display:grid;
+      gap:12px;
+      margin-top:28px
+    }
+    .contactlinks a {
+      color:var(--gold);
+      overflow-wrap:anywhere
+    }
+    .form {
+      background:var(--panel);
+      border:1px solid var(--line);
+      padding:28px;
+      border-radius:8px
+    }
+    .fields {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px
+    }
+    .field {
+      display:grid;
+      gap:6px;
+      margin-bottom:14px
+    }
+    .field label {
+      font-size:13px;
+      font-weight:bold
+    }
+    input,select,textarea {
+      width:100%;
+      min-width:0;
+      background:#101319;
+      color:white;
+      border:1px solid #535c69;
+      border-radius:4px;
+      padding:11px
+    }
+    textarea {
+      resize:vertical;
+      min-height:100px
+    }
+    .form .btn {
+      width:100%
+    }
+    .fine {
+      font-size:12px;
+      color:var(--muted);
+      margin:12px 0 0
+    }
+    .faq {
+      max-width:850px
+    }
+    details {
+      border-bottom:1px solid var(--line);
+      padding:18px 0
+    }
+    summary {
+      cursor:pointer;
+      font-weight:bold
+    }
+    details p {
+      color:var(--muted);
+      margin:12px 0 0
+    }
     footer {
-      background: #090b0f;
-      text-align: center;
-      padding: 30px 8%;
-      border-top: 2px solid #c9a227;
-      color: #cccccc;
+      border-top:1px solid var(--line);
+      padding:40px 0;
+      background:#090b0f
     }
-
-    @media (max-width: 768px) {
-      header {
-        flex-direction: column;
-        align-items: flex-start;
+    .foot {
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap
+    }
+    .foot p {
+      color:var(--muted);
+      font-size:13px
+    }
+    .floating {
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      z-index:15;
+      display:flex;
+      gap:8px;
+      align-items:center
+    }
+    .wa {
+      background:#176b43;
+      color:white;
+      padding:12px 16px;
+      border-radius:30px;
+      font-weight:bold;
+      box-shadow:0 4px 20px #0005
+    }
+    .back {
+      background:var(--panel);
+      color:white;
+      border:1px solid var(--line);
+      border-radius:50%;
+      width:44px;
+      height:44px
+    }
+    .reveal {
+      animation:appear .65s ease both
+    }
+    @keyframes appear {
+      from {
+        opacity:0;
+        transform:translateY(14px)
       }
-
+      to {
+        opacity:1;
+        transform:none
+      }
+    }
+    @media(max-width:1000px) {
+      .menu {
+        display:block
+      }
       nav {
-        margin-top: 15px;
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        background:#101319;
+        padding:20px 5%;
+        border-bottom:1px solid var(--line);
+        flex-direction:column;
+        align-items:stretch
       }
-
-      nav a {
-        display: inline-block;
-        margin: 8px 12px 0 0;
+      nav.open {
+        display:flex
       }
-
-      .hero h1 {
-        font-size: 36px;
+      .grid {
+        grid-template-columns:repeat(2,1fr)
       }
-
+      .split {
+        gap:30px
+      }
+    }
+    @media(max-width:640px) {
+      .top .wrap {
+        justify-content:center
+      }
+      .top a {
+        display:none
+      }
       .hero {
-        padding-top: 80px;
+        min-height:580px;
+        background-position:60% center
+      }
+      .hero .wrap {
+        padding:65px 0
+      }
+      .hero p {
+        font-size:17px
+      }
+      .strip .wrap {
+        grid-template-columns:1fr 1fr
+      }
+      .strip div div {
+        padding:14px 5px
+      }
+      .grid,.split,.fields {
+        grid-template-columns:1fr
+      }
+      section {
+        padding:58px 0
+      }
+      .form {
+        padding:20px
+      }
+      .brandpanel {
+        min-height:240px
+      }
+      .floating {
+        bottom:12px;
+        right:12px
+      }
+      .product-copy p {
+        min-height:0
+      }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior:auto
+      }
+      *,*:before,*:after {
+        animation:none!important;
+        transition:none!important
       }
     }
   </style>
-</head>
-<body>
-
-  <header>
-    <div class="logo">
-    <img src="SL WEB LOGO.png" alt="Silver Lisa Logo">
-    SILVER <span>LISA</span>
-</div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="store.html">Store</a>
-      <a href="#about">About</a>
-      <a href="#products">Products</a>
-      <a href="#standards">Standards</a>
-      <a href="#contact">Contact</a>
-      <a href="#cart" class="cart-icon">🛒</a>
+ </head>
+ <body>
+  <a class="skip" href="#home">
+   Skip to content
+  </a>
+  <div class="top">
+   <div class="wrap">
+    <span>
+     TRINIDAD &amp; TOBAGO · INDUSTRIAL WORKWEAR
+    </span>
+    <a href="tel:+18683127277">
+     +1 (868) 312-7277
+    </a>
+   </div>
+  </div>
+  <header class="header">
+   <div class="wrap navrow">
+    <a class="brand" href="#home">
+     <img alt="" src="SL WEB LOGO.png"/>
+     <span>
+      SILVER
+      <span class="gold">
+       LISA
+      </span>
+      <small>
+       INDUSTRIAL WORKWEAR LTD
+      </small>
+     </span>
+    </a>
+    <button aria-controls="nav" aria-expanded="false" class="menu">
+     ☰ Menu
+    </button>
+    <nav aria-label="Main navigation" id="nav">
+     <a href="#home">
+      Home
+     </a>
+     <a href="#products">
+      Products
+     </a>
+     <a href="#about">
+      About
+     </a>
+     <a href="#industries">
+      Industries
+     </a>
+     <a href="#standards">
+      Standards
+     </a>
+     <a href="store.html">
+      Store
+     </a>
+     <a class="btn" href="#contact">
+      Request a quote ↗
+     </a>
     </nav>
+   </div>
   </header>
-
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <h1>Premium Industrial Workwear Built for <span>Protection</span> and Performance</h1>
+  <main>
+   <section class="hero" id="home">
+    <div class="wrap reveal">
+     <div class="eyebrow">
+      Industrial apparel · Trinidad &amp; Tobago
+     </div>
+     <h1>
+      Built for
+      <span class="gold">
+       protection.
+      </span>
+      <br/>
+      Designed for professionals.
+     </h1>
+     <p>
+      Premium industrial workwear focused on safety, durability and comfort for demanding work environments.
+     </p>
+     <div class="actions">
+      <a class="btn" href="#contact">
+       Request a quote ↗
+      </a>
+      <a class="btn alt" href="#products">
+       Explore our products ↓
+      </a>
+     </div>
+    </div>
+   </section>
+   <div class="strip">
+    <div class="wrap">
+     <div>
+      Safety-focused design
+     </div>
+     <div>
+      Durable workwear
+     </div>
+     <div>
+      Professional appearance
+     </div>
+     <div>
+      Corporate enquiries
+     </div>
+    </div>
+   </div>
+   <section id="products">
+    <div class="wrap">
+     <div class="eyebrow">
+      Our collection
+     </div>
+     <h2>
+      Workwear for
+      <span class="gold">
+       demanding jobs.
+      </span>
+     </h2>
+     <p class="intro">
+      Explore our product categories and discuss your team's requirements with us.
+     </p>
+     <div class="grid">
+      <article class="product">
+       <div class="product-art">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" viewbox="0 0 24 24">
+         <path d="M8 3h8l5 5-4 4-2-2v11h-3v-7h-1v7H8V10l-2 2-4-4z">
+         </path>
+        </svg>
+       </div>
+       <div class="product-copy">
+        <h3>
+         Industrial Coveralls
+        </h3>
+        <p>
+         Durable workwear for demanding industrial environments.
+        </p>
+        <a data-product="Industrial Coveralls" href="#contact">
+         Enquire about this product
+         <span aria-hidden="true">
+          ↗
+         </span>
+        </a>
+       </div>
+      </article>
+      <article class="product">
+       <div class="product-art">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" viewbox="0 0 24 24">
+         <path d="M12 2c3 5 1 7 4 9 1-2 2-3 2-3 6 9 0 14-6 14S2 17 6 11c0 3 2 3 2 3-1-5 4-7 4-12z">
+         </path>
+        </svg>
+       </div>
+       <div class="product-copy">
+        <h3>
+         FR Protective Apparel
+        </h3>
+        <p>
+         Flame-resistant garment options. Request product-specific performance documentation.
+        </p>
+        <a data-product="FR Protective Apparel" href="#contact">
+         Enquire about this product
+         <span aria-hidden="true">
+          ↗
+         </span>
+        </a>
+       </div>
+      </article>
+      <article class="product">
+       <div class="product-art">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" viewbox="0 0 24 24">
+         <path d="M12 2v7m0 6v7M2 12h7m6 0h7M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4">
+         </path>
+        </svg>
+       </div>
+       <div class="product-copy">
+        <h3>
+         Welding Apparel
+        </h3>
+        <p>
+         Workwear options for welding and fabrication teams.
+        </p>
+        <a data-product="Welding Apparel" href="#contact">
+         Enquire about this product
+         <span aria-hidden="true">
+          ↗
+         </span>
+        </a>
+       </div>
+      </article>
+      <article class="product">
+       <div class="product-art">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" viewbox="0 0 24 24">
+         <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6">
+         </path>
+        </svg>
+       </div>
+       <div class="product-copy">
+        <h3>
+         Reflective Safety Wear
+        </h3>
+        <p>
+         Visibility-focused apparel for industrial teams.
+        </p>
+        <a data-product="Reflective Safety Wear" href="#contact">
+         Enquire about this product
+         <span aria-hidden="true">
+          ↗
+         </span>
+        </a>
+       </div>
+      </article>
+      <article class="product">
+       <div class="product-art">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" viewbox="0 0 24 24">
+         <path d="M8 3l4 4 4-4 5 5-3 5-2-2v10H8V11l-2 2-3-5z M12 7v14">
+         </path>
+        </svg>
+       </div>
+       <div class="product-copy">
+        <h3>
+         Industrial Jackets
+        </h3>
+        <p>
+         Professional outerwear for demanding workplaces.
+        </p>
+        <a data-product="Industrial Jackets" href="#contact">
+         Enquire about this product
+         <span aria-hidden="true">
+          ↗
+         </span>
+        </a>
+       </div>
+      </article>
+      <article class="product">
+       <div class="product-art">
+        <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" viewbox="0 0 24 24">
+         <path d="M12 2l9 4v6c0 5-5 9-9 10-4-1-9-5-9-10V6z M8 12l3 3 5-6">
+         </path>
+        </svg>
+       </div>
+       <div class="product-copy">
+        <h3>
+         Safety Accessories
+        </h3>
+        <p>
+         Complementary accessories for workplace requirements.
+        </p>
+        <a data-product="Safety Accessories" href="#contact">
+         Enquire about this product
+         <span aria-hidden="true">
+          ↗
+         </span>
+        </a>
+       </div>
+      </article>
+     </div>
+     <div class="actions">
+      <a class="btn alt" href="store.html">
+       Visit our store ↗
+      </a>
+     </div>
+    </div>
+   </section>
+   <section class="about" id="about">
+    <div class="wrap">
+     <div class="split">
+      <div>
+       <div class="eyebrow">
+        Who we are
+       </div>
+       <h2>
+        Professional workwear.
+        <br/>
+        <span class="gold">
+         Purposeful design.
+        </span>
+       </h2>
+       <p>
+        Silver Lisa Industrial Workwear Ltd is a Trinidad and Tobago-based industrial apparel company focused on quality workwear and protective clothing for professionals in demanding industries.
+       </p>
+       <p>
+        Our brand is built around safety, durability, comfort and modern professional design.
+       </p>
+      </div>
+      <div class="brandpanel">
+       <img alt="Silver Lisa silver and gold shield" loading="lazy" src="SL WEB LOGO.png"/>
+      </div>
+     </div>
+     <div class="grid">
+      <article class="tile">
+       <h3>
+        Our mission
+       </h3>
+       <p>
+        Provide industrial workwear that combines safety, durability, comfort and professional design.
+       </p>
+      </article>
+      <article class="tile">
+       <h3>
+        Our vision
+       </h3>
+       <p>
+        Become a leading industrial workwear brand recognized for innovation and quality across Caribbean and international markets.
+       </p>
+      </article>
+      <article class="tile">
+       <h3>
+        Our commitment
+       </h3>
+       <p>
+        Quality craftsmanship, professional standards and long-term industry reliability.
+       </p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section class="industries" id="industries">
+    <div class="wrap">
+     <div class="eyebrow">
+      Industry focus
+     </div>
+     <h2>
+      Industries we serve.
+     </h2>
+     <div class="grid">
+      <div class="tile">
+       Construction
+      </div>
+      <div class="tile">
+       Manufacturing
+      </div>
+      <div class="tile">
+       Welding &amp; Fabrication
+      </div>
+      <div class="tile">
+       Industrial Contracting
+      </div>
+      <div class="tile">
+       Energy Sector
+      </div>
+      <div class="tile">
+       Heavy Industry
+      </div>
+     </div>
+    </div>
+   </section>
+   <section class="standards" id="standards">
+    <div class="wrap split">
+     <div>
+      <div class="eyebrow">
+       Safety &amp; quality
+      </div>
+      <h2>
+       Standards matter.
+      </h2>
       <p>
-        Silver Lisa Industrial Workwear Ltd delivers durable, safety-focused industrial apparel
-        designed for demanding work environments across the industrial, energy, construction,
-        manufacturing, and welding sectors.
+       We are committed to pursuing internationally recognized safety and quality standards for industrial protective apparel.
       </p>
-      <div class="buttons">
-        <a class="primary-btn" href="#contact">Request a Quote</a>
-        <a class="secondary-btn" href="#products">View Products</a>
+      <a class="btn alt" href="#contact">
+       Discuss technical requirements ↗
+      </a>
+     </div>
+     <div>
+      <h3>
+       Our quality focus
+      </h3>
+      <p>
+       FR apparel development · Safety-focused product design · Manufacturing partnerships · Future certification compliance.
+      </p>
+      <div class="note">
+       Product suitability and certification must be confirmed against the specific garment documentation and workplace risk assessment before purchase.
       </div>
+     </div>
     </div>
-  </section>
- 
-</section>
-  <section class="about" id="about">
-    <h2 class="section-title">About <span>Silver Lisa</span></h2>
-    <p>
-      Silver Lisa Industrial Workwear Ltd is a Trinidad and Tobago-based industrial apparel company
-      focused on delivering high-quality workwear and protective clothing for professionals operating
-      in demanding industries.
-    </p>
-    <p style="margin-top: 15px;">
-      Our brand is built around safety, durability, comfort, and modern professional design. We are
-      committed to building a trusted industrial workwear brand recognized for quality craftsmanship,
-      professional standards, and long-term industry reliability.
-    </p>
-  </section>
-
-  <section class="mission-vision">
-    <div class="grid">
-      <div class="card">
-        <h3>Our Mission</h3>
-        <p>
-          Silver Lisa Industrial Workwear Ltd is committed to providing high-quality industrial
-          workwear and protective apparel that combines safety, durability, comfort, and professional
-          design for workers operating in demanding environments.
-        </p>
+   </section>
+   <section class="contact" id="contact">
+    <div class="wrap split">
+     <div>
+      <div class="eyebrow">
+       Let's work together
       </div>
-      <div class="card">
-        <h3>Our Vision</h3>
-        <p>
-          To become a leading industrial workwear brand recognized for innovation, quality, safety,
-          and professional excellence across the Caribbean and international markets.
-        </p>
+      <h2>
+       Equip your team.
+       <br/>
+       <span class="gold">
+        Request a quote.
+       </span>
+      </h2>
+      <p>
+       Tell us about your workwear requirements, quantities and preferred specifications.
+      </p>
+      <div class="contactlinks">
+       <a href="tel:+18683127277">
+        Phone: +1 (868) 312-7277
+       </a>
+       <a href="https://wa.me/18683127277">
+        WhatsApp: +1 (868) 312-7277
+       </a>
+       <a href="mailto:silverlisaltd@gmail.com">
+        silverlisaltd@gmail.com
+       </a>
+       <span>
+        Trinidad and Tobago
+       </span>
       </div>
-      <div class="card">
-        <h3>Our Slogan</h3>
-        <p>
-          Built for Protection. Designed for Professionals.
-        </p>
+     </div>
+     <form class="form" id="quote">
+      <h3>
+       Quotation enquiry
+      </h3>
+      <div class="fields">
+       <div class="field">
+        <label for="name">
+         Your name *
+        </label>
+        <input autocomplete="name" id="name" required=""/>
+       </div>
+       <div class="field">
+        <label for="company">
+         Company
+        </label>
+        <input autocomplete="organization" id="company"/>
+       </div>
       </div>
+      <div class="field">
+       <label for="email">
+        Email *
+       </label>
+       <input autocomplete="email" id="email" required="" type="email"/>
+      </div>
+      <div class="fields">
+       <div class="field">
+        <label for="product">
+         Product *
+        </label>
+        <select id="product" required="">
+         <option value="">
+          Select product
+         </option>
+         <option>
+          Industrial Coveralls
+         </option>
+         <option>
+          FR Protective Apparel
+         </option>
+         <option>
+          Welding Apparel
+         </option>
+         <option>
+          Reflective Safety Wear
+         </option>
+         <option>
+          Industrial Jackets
+         </option>
+         <option>
+          Safety Accessories
+         </option>
+         <option>
+          Other / multiple products
+         </option>
+        </select>
+       </div>
+       <div class="field">
+        <label for="qty">
+         Quantity *
+        </label>
+        <input id="qty" min="1" required="" step="1" type="number"/>
+       </div>
+      </div>
+      <div class="field">
+       <label for="message">
+        Requirements
+       </label>
+       <textarea id="message" placeholder="Sizes, colours, specifications, branding..."></textarea>
+      </div>
+      <button class="btn" type="submit">
+       Continue to WhatsApp ↗
+      </button>
+      <p class="fine">
+       Opens WhatsApp with your enquiry. Review and send it there. This website does not store your form details.
+      </p>
+      <noscript>
+       <p>
+        JavaScript is required for the form. Please use the contact links instead.
+       </p>
+      </noscript>
+     </form>
     </div>
-  </section>
-
-  <section id="products">
-    <h2 class="section-title">Our <span>Products</span></h2>
-    <p>We specialize in industrial safety apparel designed for performance, durability, and protection.</p>
-
-    <div class="grid">
-      <div class="card">
-        <h3>Industrial Coveralls</h3>
-        <p>Durable industrial coveralls designed for comfort, protection, and professional appearance.</p>
-      </div>
-      <div class="card">
-        <h3>FR Protective Apparel</h3>
-        <p>Flame-resistant garments developed for hazardous and demanding work environments.</p>
-      </div>
-      <div class="card">
-        <h3>Welding Apparel</h3>
-        <p>Protective clothing made for welding, fabrication, and industrial professionals.</p>
-      </div>
-      <div class="card">
-        <h3>Reflective Safety Wear</h3>
-        <p>High-visibility apparel designed to improve worker safety in low-light environments.</p>
-      </div>
-      <div class="card">
-        <h3>Industrial Jackets</h3>
-        <p>Professional industrial outerwear built for durability, comfort, and performance.</p>
-      </div>
-      <div class="card">
-        <h3>Safety Accessories</h3>
-        <p>Industrial apparel accessories designed to support workplace safety requirements.</p>
-      </div>
+   </section>
+   <section>
+    <div class="wrap faq">
+     <div class="eyebrow">
+      Helpful information
+     </div>
+     <h2>
+      Frequently asked questions.
+     </h2>
+     <details>
+      <summary>
+       How do I request a quotation?
+      </summary>
+      <p>
+       Use the enquiry form or contact us directly with your product, quantity and specifications.
+      </p>
+     </details>
+     <details>
+      <summary>
+       Can I enquire about bulk orders or custom branding?
+      </summary>
+      <p>
+       Yes. Include your quantities and branding requirements so we can discuss available options.
+      </p>
+     </details>
+     <details>
+      <summary>
+       How can I confirm garment safety specifications?
+      </summary>
+      <p>
+       Request the technical documentation for the specific garment and confirm suitability for your workplace hazards.
+      </p>
+     </details>
+     <details>
+      <summary>
+       Can I purchase online?
+      </summary>
+      <p>
+       Our online store is coming soon. Contact us directly for current availability and quotations.
+      </p>
+     </details>
     </div>
-  </section>
-
-  <section class="standards" id="standards">
-    <h2 class="section-title">Certifications & <span>Standards</span></h2>
-    <p>
-      Silver Lisa Industrial Workwear Ltd is committed to pursuing internationally recognized safety
-      and quality standards for industrial protective apparel.
-    </p>
-
-    <div class="list">
-      <div>Company Registration Certificate</div>
-      <div>FR Protective Apparel Development</div>
-      <div>Industrial Quality Standards</div>
-      <div>Safety-Focused Product Design</div>
-      <div>Manufacturing Partnerships</div>
-      <div>Future Certification Compliance</div>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="section-title">Industries <span>We Serve</span></h2>
-    <div class="list">
-      <div>Construction</div>
-      <div>Manufacturing</div>
-      <div>Welding & Fabrication</div>
-      <div>Industrial Contracting</div>
-      <div>Energy Sector</div>
-      <div>Heavy Industry</div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2 class="section-title">Contact <span>Us</span></h2>
-    <div class="contact-box">
-      <p>For product inquiries, quotations, partnerships, or business opportunities, contact Silver Lisa Industrial Workwear Ltd.</p>
-      <p><strong>Phone:</strong> (868) 312-7277</p>
-      <p><strong>WhatsApp:</strong> (868) 312-7277</p>
-      <p><strong>Email:</strong> silverlisaltd@gmail.com</p>
-      <p><strong>Location:</strong> Trinidad and Tobago</p>
-    </div>
-  </section>
-
+   </section>
+  </main>
   <footer>
-    <p><strong>Silver Lisa Industrial Workwear Ltd</strong></p>
-    <p>Built for Protection. Designed for Professionals.</p>
-    <p>© 2026 Silver Lisa Industrial Workwear Ltd. All Rights Reserved.</p>
+   <div class="wrap foot">
+    <div>
+     <a class="brand" href="#home">
+      <img alt="" src="SL WEB LOGO.png"/>
+      <span>
+       SILVER
+       <span class="gold">
+        LISA
+       </span>
+       <small>
+        INDUSTRIAL WORKWEAR LTD
+       </small>
+      </span>
+     </a>
+     <p>
+      Built for Protection. Designed for Professionals.
+     </p>
+    </div>
+    <div>
+     <p>
+      © 2026 Silver Lisa Industrial Workwear Ltd.
+      <br/>
+      All rights reserved.
+     </p>
+     <a href="#contact">
+      Contact us
+     </a>
+     ·
+     <a href="store.html">
+      Store
+     </a>
+    </div>
+   </div>
   </footer>
-
-</body>
+  <div class="floating">
+   <a class="wa" href="https://wa.me/18683127277">
+    WhatsApp ↗
+   </a>
+   <button aria-label="Back to top" class="back" hidden="">
+    ↑
+   </button>
+  </div>
+  <script>
+   const menu=document.querySelector('.menu'),nav=document.querySelector('#nav');
+    function closeMenu() {
+      nav.classList.remove('open');
+      menu.setAttribute('aria-expanded','false')
+    }
+    menu.addEventListener('click',()=> {
+      const open=nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded',String(open))
+    });
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',e=> {
+      if(e.key==='Escape')closeMenu()
+    });
+    document.querySelectorAll('[data-product]').forEach(a=>a.addEventListener('click',()=> {
+      document.querySelector('#product').value=a.dataset.product
+    }));
+    const back=document.querySelector('.back');
+    window.addEventListener('scroll',()=> {
+      back.hidden=window.scrollY<500
+    }, {
+      passive:true
+    });
+    back.addEventListener('click',()=>window.scrollTo( {
+      top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+    }));
+    document.querySelector('#quote').addEventListener('submit',e=> {
+      e.preventDefault();
+      const val=id=>document.getElementById(id).value.trim();
+      const msg=['Hello Silver Lisa, I would like a quotation.','Name: '+val('name'),'Company: '+(val('company')||'Not specified'),'Email: '+val('email'),'Product: '+val('product'),'Quantity: '+val('qty'),'Requirements: '+(val('message')||'Not specified')].join('\n');
+      location.href='https://wa.me/18683127277?text='+encodeURIComponent(msg)
+    });
+    if('IntersectionObserver' in window) {
+      const observer=new IntersectionObserver(entries=> {
+        entries.forEach(e=> {
+          if(e.isIntersecting) {
+            e.target.classList.add('reveal');
+            observer.unobserve(e.target)
+          }
+        })
+      }, {
+        threshold:.12
+      });
+      document.querySelectorAll('.product,.tile').forEach(el=>observer.observe(el))
+    }
+  </script>
+ </body>
 </html>
